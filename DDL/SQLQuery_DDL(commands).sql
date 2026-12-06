@@ -18,7 +18,20 @@ add order_quantity varchar (50) Not null
 
 drop  table persons 
 
+/* create a new table with 5 collums where the fourth  collumn will have the count  of employess  and the last column will have the total salary*/
 
+create table employess(
+	id int NOT NULL
+	employees varchar (50) NOT NULL,
+	salary int NOT NULL,
+    count(employees) as sum_of _ employees ,
+	sum(salary) as total_salary 
+	primary key (id) )
+
+	
+	
+	
+	
 
 
 
