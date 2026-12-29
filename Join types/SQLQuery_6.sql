@@ -1,76 +1,29 @@
-
 /* Get all the customers along with their orders, but only for customers who have placed an order */
 
+SELECT c.*, o.*
+FROM customers AS c
+INNER JOIN orders AS o
+    ON c.id = o.customer_id;
 
-Select * 
-from customers
-Inner Join orders On id=customer_id
+/* Get all customers along with their orders, including those without orders */
 
-/* Get all customers along with their orders , including those without orders*/
+SELECT c.*, o.*
+FROM customers AS c
+LEFT JOIN orders AS o
+    ON c.id = o.customer_id
+ORDER BY c.country DESC;
 
-
-select *
-From  customers As c
-left join orders as o on id=customer_id 
-where sales<>0
-order by country Desc
- 
 /* Get all the customers and all the orders in a single table */
 
-select *
-from customers
-FULL JOIN orders On id=customer_id
+SELECT c.*, o.*
+FROM customers AS c
+FULL JOIN orders AS o
+    ON c.id = o.customer_id;
 
-/* from the above exmple filter the table to show only customers with no orders */
+/* From the example above, filter the table to show only customers with no orders */
 
-select *
-from customers
-left JOIN orders On id=customer_id
-where customer_id is NULL
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+SELECT c.*
+FROM customers AS c
+LEFT JOIN orders AS o
+    ON c.id = o.customer_id
+WHERE o.customer_id IS NULL;
